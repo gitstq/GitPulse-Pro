@@ -1,0 +1,2 @@
+# GitPulse has zero external dependencies.
+# GitPulse 零外部依赖，仅使用Python标准库。

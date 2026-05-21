@@ -1,0 +1,73 @@
+# GitPulse 配置示例 / GitPulse Configuration Example
+# 将此文件复制到 ~/.gitpulse/config.json 或项目根目录使用
+# Copy this file to ~/.gitpulse/config.json or project root to use
+
+# 轮询间隔（秒）/ Poll interval in seconds
+poll_interval: 5
+
+# 告警静默期（秒）/ Alert silence period in seconds
+silence_period: 300
+
+# 事件缓存大小 / Event cache size
+cache_size: 1000
+
+# 热力图默认天数 / Default heatmap days
+heatmap_days: 30
+
+# 告警配置 / Alert configuration
+alerts:
+  enabled: true
+
+  # 作者白名单 - 白名单中的作者不会触发告警
+  # Author whitelist - authors in whitelist won't trigger alerts
+  whitelist:
+    - "dependabot[bot]"
+    - "github-actions[bot]"
+
+  # 作者黑名单 - 黑名单中的作者会触发 CRITICAL 告警
+  # Author blacklist - authors in blacklist will trigger CRITICAL alerts
+  blacklist: []
+
+  # 关键词告警 - 提交消息中包含关键词时触发告警
+  # Keyword alerts - triggered when commit message contains keyword
+  keywords:
+    "fix:": "INFO"
+    "breaking": "WARNING"
+    "security": "CRITICAL"
+    "vulnerability": "CRITICAL"
+    "password": "CRITICAL"
+    "secret": "WARNING"
+    "credential": "WARNING"
+
+# GitHub API 配置 / GitHub API configuration
+github:
+  # GitHub 个人访问令牌（可选，设置后可提高 API 速率限制）
+  # GitHub personal access token (optional, increases API rate limit)
+  # 建议通过环境变量 GITHUB_TOKEN 设置
+  # Recommended to set via environment variable GITHUB_TOKEN
+  token: ""
+
+# 报告配置 / Report configuration
+report:
+  # 默认报告天数 / Default report days
+  default_days: 30
+
+  # 默认输出格式 / Default output format
+  default_format: "terminal"
+
+  # JSON 报告输出路径 / JSON report output path
+  json_output: "gitpulse_report.json"
+
+  # Markdown 报告输出路径 / Markdown report output path
+  markdown_output: "gitpulse_report.md"
+
+# 仪表盘配置 / Dashboard configuration
+dashboard:
+  # 仪表盘刷新间隔（秒）/ Dashboard refresh interval in seconds
+  refresh_interval: 3
+
+  # 显示的最大事件数 / Maximum events to display
+  max_events: 50
+
+  # 显示的最大贡献者数 / Maximum contributors to display
+  max_contributors: 5
